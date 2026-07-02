@@ -1,0 +1,54 @@
+Build Phases
+
+1. MVP — Validate the core value prop ("this recipe is cheap right now")
+
+2-3 retailers only
+Manual or semi-automated deal ingestion (skip full scraping pipeline for now)
+Recipe API integration (Spoonacular or Edamam) instead of building your own corpus
+Basic sale-match scoring (% of ingredients on sale)
+No user auth/profiles yet
+
+2. V1 — Personalization layer
+
+User accounts/profiles (diet prefs, cuisine prefs, favorite stores)
+Location-based store selection (zip code → nearby deals)
+Pantry input (manual entry)
+Related-recipes feature
+Expand retailer coverage
+
+3. V2 — Full feature set + monetization start
+
+Drinks/desserts categories (cocktails, mocktails, protein shakes)
+Macro/diet-goal filtering (protein-rich, carb-rich, fat control, etc.) crossed with cuisine
+Automated scraping/ETL pipeline at scale (replacing manual ingestion)
+Google AdSense live
+
+4. V3 — Scale and platform expansion
+
+Native mobile app
+Receipt/barcode scanning for pantry input
+Retailer affiliate partnerships for additional monetization beyond ads
+Each phase builds on validated assumptions from the last — MVP proves the scoring concept works before you invest in scraping infrastructure or mobile. Want me to break any phase down into a tracked task list, or start scaffolding the MVP?
+
+This is where we left off before restarting to install docker:
+Done and verified (TypeScript compiles, lint passes, next build succeeds):
+
+Next.js 16 project scaffolded at bogo-recipes/ with Drizzle ORM, Postgres schema, docker-compose.yml
+ALDI scraper — validated against a real live fetch of aldi.us; it correctly pulled 8 real sale items (e.g. "Hot Italian Sausage Links — $2.99", "Asparagus — $2.99") by parsing an embedded JSON state blob
+Kroger scraper — written per documented window['hostedStack'] approach, but unverified: kroger.com was completely unreachable from this sandbox (connection timeouts on both curl and Playwright), so treat this one as a starting point that'll likely need adjustment once you can run it from a normal network
+Ingredient normalization + fuzzy sale-match scoring algorithm (fuzzball-based, with a staple-ingredient exclude list)
+Spoonacular client/sync (rate-limited to the free tier)
+Browse page (sale-% filter) and recipe detail page (ingredient-level on-sale badges)
+Admin API routes + CLI scripts (npm run scrape, npm run sync:recipes, npm run db:push)
+Blocked on your restart:
+
+npm run db:push (creates the Postgres tables)
+npm run scrape (populate real deals)
+npm run sync:recipes (needs your real SPOONACULAR_API_KEY in bogo-recipes/.env.local — currently a placeholder)
+npm run dev and a walkthrough of the browse/detail pages
+Once you've restarted and Docker Desktop is running, just let me know and I'll pick up from docker compose up -d and run through the rest of the build-order checklist.
+
+That work already happened earlier in this session — the planning agent completed, I reviewed its design, wrote the final plan to iridescent-mixing-pelican.md, and you approved it via ExitPlanMode. Since then I've been executing that plan: the project is scaffolded, builds cleanly, and I'm now paused waiting on your Docker Desktop restart before running migrations and the end-to-end demo.
+
+Nothing new to check on that agent — it's done and its output is already incorporated. Let me know once you've restarted and I'll continue with docker compose up -d and the rest of the build-order checklist.
+
