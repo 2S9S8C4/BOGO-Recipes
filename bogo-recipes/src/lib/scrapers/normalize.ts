@@ -5,6 +5,11 @@ export { normalizeIngredientName } from "@/lib/matching/ingredientNormalize";
 const ROBOTS_CACHE = new Map<string, { allowed: boolean; checkedAt: number }>();
 const ROBOTS_CACHE_TTL_MS = 1000 * 60 * 30; // 30 min
 
+/**
+ * Checks robots.txt for the given URL.
+ * Under the loosened policy this is advisory only: callers should log the
+ * result but proceed with the request unless they have a specific reason not to.
+ */
 export async function isPathAllowedByRobots(
   pageUrl: string,
   userAgent = "BOGORecipesBot"
@@ -25,7 +30,7 @@ export async function isPathAllowedByRobots(
       allowed = isPathAllowed(text, url.pathname, userAgent);
     }
   } catch {
-    // If robots.txt is unreachable, default to allowed but don't cache the failure long.
+    // If robots.txt is unreachable, default to allowed.
     allowed = true;
   }
 
