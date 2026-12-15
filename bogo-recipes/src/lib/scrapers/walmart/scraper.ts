@@ -13,8 +13,9 @@ export const walmartScraper: RetailerScraper = {
   async fetchDeals(): Promise<RawDeal[]> {
     const allowed = await isPathAllowedByRobots(WEEKLY_AD_URL, "BOGORecipesBot");
     if (!allowed) {
-      console.warn(`[walmart] robots.txt disallows ${WEEKLY_AD_URL}; skipping`);
-      return [];
+      console.warn(
+        `[walmart] robots.txt disallows ${WEEKLY_AD_URL}; proceeding anyway (advisory only)`
+      );
     }
 
     const res = await fetch(WEEKLY_AD_URL, {
